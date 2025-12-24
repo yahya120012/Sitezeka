@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AI ile sohbet ederek web sitenizi oluşturun. Yapay zekâ destekli web sitesi oluşturucu.">
+    <meta name="robots" content="noindex, nofollow">
+    <title>AI Sohbet - Sitezeka</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .chat-container {
+            height: calc(100vh - 200px);
+            max-height: 600px;
+        }
+        .message {
+            animation: fadeIn 0.3s ease-in;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .typing-indicator {
+            display: inline-block;
+        }
+        .typing-indicator span {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background-color: #9ca3af;
+            margin: 0 2px;
+            animation: typing 1.4s infinite;
+        }
+        .typing-indicator span:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+        .typing-indicator span:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+        @keyframes typing {
+            0%, 60%, 100% { transform: translateY(0); }
+            30% { transform: translateY(-10px); }
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <a href="/" class="flex items-center">
+                    <i class="fas fa-robot text-2xl text-purple-600 mr-2"></i>
+                    <span class="text-xl font-bold text-gray-900">Sitezeka</span>
+                </a>
+                <div class="flex items-center space-x-4">
+                    <!-- User Info (giriş yapılmışsa) -->
+                    <div id="userInfo" class="hidden flex items-center space-x-4">
+                        <div class="text-right">
+                            <div class="text-sm font-semibold text-gray-900">
+                                <span id="userCredits" class="text-purple-600 font-bold mr-2"></span>
+                                Merhaba, <span id="userName">Kullanıcı</span>
+                            </div>
+                            <div class="text-xs">
+                                <span id="userPlan" class="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium"></span>
+                            </div>
+                        </div>
+                        <button onclick="handleLogout()" class="text-gray-600 hover:text-gray-900 transition" title="Çıkış Yap">
+                            <i class="fas fa-sign-out-alt"></i>
+                        </button>
+                    </div>
+                    <a href="/" class="text-gray-700 hover:text-purple-600 transition">
+                        <i class="fas fa-arrow-left mr-2"></i>Ana Sayfa
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Chat Section -->
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div class="bg-white rounded-lg shadow-lg p-6">
+            <h1 class="text-2xl font-bold mb-6 text-gray-900">
+                <i class="fas fa-comments text-purple-600 mr-2"></i>
+                AI ile Web Sitenizi Oluşturun
+            </h1>
+            
+            <!-- Status Banner -->
+            <div id="statusBanner" class="hidden mb-4 p-4 bg-blue-50 border border-blue-200 rounded-lg">
+                <p class="text-sm text-blue-800">
+                    <i class="fas fa-info-circle mr-2"></i>
+                    <span id="statusText">Hazırlanıyor...</span>
+                </p>
+            </div>
+
+            <!-- Chat Messages -->
+            <div id="chatMessages" class="chat-container overflow-y-auto mb-4 p-4 bg-gray-50 rounded-lg border border-gray-200">
+                <div class="message mb-4">
+                    <div class="flex items-start">
+                        <div class="w-10 h-10 bg-purple-600 rounded-full flex items-center justify-center mr-3 flex-shrink-0">
+                            <i class="fas fa-robot text-white"></i>
+                        </div>
+                        <div class="bg-white rounded-lg p-4 shadow-sm max-w-3xl">
+                            <p class="text-gray-800">
+                                Merhaba! 👋 Ben Sitezeka AI asistanınız. Web sitenizi oluşturmak için size birkaç soru soracağım. 
+                                Hangi tür bir işletme için web sitesi oluşturmak istiyorsunuz?
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Input Area -->
+            <div class="flex gap-2">
+                <input 
+                    type="text" 
+                    id="messageInput" 
+                    placeholder="Mesajınızı yazın..." 
+                    class="flex-1 px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500"
+                    onkeypress="if(event.key === 'Enter') sendMessage()"
+                >
+                <button 
+                    onclick="sendMessage()" 
+                    id="sendButton"
+                    class="bg-purple-600 text-white px-6 py-3 rounded-lg hover:bg-purple-700 transition font-medium"
+                >
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+            </div>
+
+            <!-- Action Buttons -->
+            <div id="actionButtons" class="mt-4 hidden">
+                <button 
+                    id="generateSiteButton"
+                    onclick="generateSite()" 
+                    class="bg-green-600 text-white px-6 py-3 rounded-lg hover:bg-green-700 transition font-medium mr-2 disabled:opacity-50 disabled:cursor-not-allowed"
+                >
+                    <i class="fas fa-magic mr-2"></i>Web Sitesini Oluştur
+                </button>
+                <button 
+                    onclick="suggestDomain()" 
+                    class="bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700 transition font-medium mr-2"
+                >
+                    <i class="fas fa-globe mr-2"></i>Alan Adı Öner
+                </button>
+            </div>
+            
+            <!-- Kod Editörü Butonu (site oluşturulduktan sonra görünür) -->
+            <div id="codeEditorButton" class="mt-4 hidden">
+                <div class="bg-gradient-to-r from-purple-50 to-blue-50 border border-purple-200 rounded-lg p-4">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <h3 class="font-bold text-gray-900 mb-1">
+                                <i class="fas fa-code text-purple-600 mr-2"></i>Kodları Görüntüle ve Düzenle
+                            </h3>
+                            <p class="text-sm text-gray-600">HTML, CSS ve JavaScript kodlarını görüntüleyin, düzenleyin ve kaydedin.</p>
+                        </div>
+                        <a 
+                            id="codeEditorLink"
+                            href="#" 
+                            target="_blank" 
+                            class="bg-purple-600 text-white px-6 py-3 rounded-lg hover:bg-purple-700 transition font-medium shadow-lg"
+                        >
+                            <i class="fas fa-code mr-2"></i>Editöre Git
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let sessionId = 'session_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9);
+        let conversationHistory = [];
+        let siteData = {};
+
+        function addMessage(message, isUser = false) {
+            const messagesDiv = document.getElementById('chatMessages');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = 'message mb-4';
+            
+            if (isUser) {
+                messageDiv.innerHTML = `
+                    <div class="flex items-start justify-end">
+                        <div class="bg-purple-600 text-white rounded-lg p-4 shadow-sm max-w-3xl">
+                            <p>${message}</p>
+                        </div>
+                        <div class="w-10 h-10 bg-gray-400 rounded-full flex items-center justify-center ml-3 flex-shrink-0">
+                            <i class="fas fa-user text-white"></i>
+                        </div>
+                    </div>
+                `;
+            } else {
+                messageDiv.innerHTML = `
+                    <div class="flex items-start">
+                        <div class="w-10 h-10 bg-purple-600 rounded-full flex items-center justify-center mr-3 flex-shrink-0">
+                            <i class="fas fa-robot text-white"></i>
+                        </div>
+                        <div class="bg-white rounded-lg p-4 shadow-sm max-w-3xl">
+                            <p class="text-gray-800">${message}</p>
+                        </div>
+                    </div>
+                `;
+            }
+            
+            messagesDiv.appendChild(messageDiv);
+            messagesDiv.scrollTop = messagesDiv.scrollHeight;
+        }
+
+        function showTyping() {
+            const messagesDiv = document.getElementById('chatMessages');
+            const typingDiv = document.createElement('div');
+            typingDiv.id = 'typingIndicator';
+            typingDiv.className = 'message mb-4';
+            typingDiv.innerHTML = `
+                <div class="flex items-start">
+                    <div class="w-10 h-10 bg-purple-600 rounded-full flex items-center justify-center mr-3 flex-shrink-0">
+                        <i class="fas fa-robot text-white"></i>
+                    </div>
+                    <div class="bg-white rounded-lg p-4 shadow-sm">
+                        <div class="typing-indicator">
+                            <span></span><span></span><span></span>
+                        </div>
+                    </div>
+                </div>
+            `;
+            messagesDiv.appendChild(typingDiv);
+            messagesDiv.scrollTop = messagesDiv.scrollHeight;
+        }
+
+        function hideTyping() {
+            const typing = document.getElementById('typingIndicator');
+            if (typing) typing.remove();
+        }
+
+        function updateStatus(text) {
+            const banner = document.getElementById('statusBanner');
+            const statusText = document.getElementById('statusText');
+            statusText.textContent = text;
+            banner.classList.remove('hidden');
+        }
+
+        async function sendMessage() {
+            const input = document.getElementById('messageInput');
+            const message = input.value.trim();
+            
+            if (!message) return;
+
+            addMessage(message, true);
+            input.value = '';
+            
+            conversationHistory.push({ role: 'user', content: message });
+            
+            showTyping();
+            updateStatus('AI düşünüyor...');
+
+            try {
+                const response = await fetch('/api/ai/chat', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        message: message,
+                        sessionId: sessionId,
+                        conversationHistory: conversationHistory
+                    })
+                });
+
+                // Response'u kontrol et
+                if (!response.ok) {
+                    hideTyping();
+                    let errorMsg = 'Bir hata oluştu. Lütfen tekrar deneyin.';
+                    
+                    try {
+                        const errorData = await response.json();
+                        errorMsg = errorData.error || errorData.message || errorMsg;
+                        console.error('API Error:', errorData);
+                    } catch (parseError) {
+                        errorMsg = `HTTP ${response.status}: ${response.statusText}`;
+                        console.error('Response parse error:', parseError);
+                    }
+                    
+                    addMessage('❌ ' + errorMsg, false);
+                    updateStatus('Hata oluştu');
+                    return;
+                }
+
+                // Başarılı yanıtı parse et
+                let data;
+                try {
+                    data = await response.json();
+                } catch (parseError) {
+                    hideTyping();
+                    addMessage('❌ Yanıt parse edilemedi. Lütfen tekrar deneyin.', false);
+                    console.error('JSON parse error:', parseError);
+                    updateStatus('Hata oluştu');
+                    return;
+                }
+                
+                hideTyping();
+                
+                if (data && data.response) {
+                    addMessage(data.response, false);
+                    conversationHistory.push({ role: 'assistant', content: data.response });
+                    
+                    // Site verilerini topla
+                    extractSiteData(message, data.response);
+                    
+                    // Yeterli bilgi toplandıysa butonları göster
+                    if (conversationHistory.length > 4) {
+                        document.getElementById('actionButtons').classList.remove('hidden');
+                    }
+                } else {
+                    addMessage('Üzgünüm, AI yanıt veremedi. Lütfen tekrar deneyin.', false);
+                }
+                
+                updateStatus('Hazır');
+            } catch (error) {
+                hideTyping();
+                addMessage('❌ Bağlantı hatası: ' + (error.message || 'Bilinmeyen hata'), false);
+                console.error('Fetch Error:', error);
+                updateStatus('Hata oluştu');
+            }
+        }
+
+        function extractSiteData(userMessage, aiResponse) {
+            // Veri çıkarımı - iş türü, iletişim bilgileri
+            const lowerMsg = userMessage.toLowerCase();
+            const lowerResponse = aiResponse.toLowerCase();
+            
+            // İş türü
+            if (lowerMsg.includes('restoran') || lowerMsg.includes('cafe') || lowerMsg.includes('yemek')) {
+                siteData.businessType = 'Restoran';
+            } else if (lowerMsg.includes('mağaza') || lowerMsg.includes('e-ticaret') || lowerMsg.includes('satış')) {
+                siteData.businessType = 'E-Ticaret';
+            } else if (lowerMsg.includes('hizmet') || lowerMsg.includes('danışmanlık')) {
+                siteData.businessType = 'Hizmet';
+            } else if (lowerMsg.includes('teknoloji') || lowerMsg.includes('yazılım')) {
+                siteData.businessType = 'Teknoloji';
+            }
+            
+            // Telefon numarası
+            const phoneMatch = userMessage.match(/(\+90|0)?[\s\-]?[0-9]{3}[\s\-]?[0-9]{3}[\s\-]?[0-9]{2}[\s\-]?[0-9]{2}/);
+            if (phoneMatch) {
+                siteData.phone = phoneMatch[0].trim();
+            }
+            
+            // E-posta
+            const emailMatch = userMessage.match(/[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/);
+            if (emailMatch) {
+                siteData.email = emailMatch[0].trim();
+            }
+            
+            // İşletme adı (basit çıkarım)
+            if (lowerMsg.includes('adım') || lowerMsg.includes('işletmem') || lowerMsg.includes('şirketim')) {
+                const words = userMessage.split(' ');
+                const nameIndex = words.findIndex(w => w.toLowerCase().includes('ad') || w.toLowerCase().includes('işletme'));
+                if (nameIndex !== -1 && words[nameIndex + 1]) {
+                    siteData.businessName = words.slice(nameIndex + 1, nameIndex + 3).join(' ');
+                }
+            }
+        }
+
+        async function generateSite() {
+            // Önce hak kontrolü yap
+            try {
+                const authResponse = await fetch('/api/auth/check', {
+                    credentials: 'include'
+                });
+                const authData = await authResponse.json();
+                
+                if (authData.authenticated && authData.user) {
+                    // Admin değilse hak kontrolü yap
+                    if (authData.user.role !== 'admin') {
+                        if (!authData.user.credits || authData.user.credits <= 0) {
+                            addMessage('❌ Hak sayınız yetersiz! Site oluşturmak için hak satın almanız gerekiyor.', false);
+                            updateStatus('Hak yetersiz');
+                            return;
+                        }
+                    }
+                }
+            } catch (error) {
+                console.error('Auth check error:', error);
+            }
+
+            updateStatus('Web siteniz oluşturuluyor...');
+            addMessage('Web sitenizi oluşturuyorum, lütfen bekleyin...', false);
+            
+            try {
+                const response = await fetch('/api/ai/generate-site', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    credentials: 'include',
+                    body: JSON.stringify({
+                        sessionId: sessionId,
+                        siteData: siteData
+                    })
+                });
+
+                const data = await response.json();
+                
+                if (response.ok && data.success) {
+                    addMessage('✅ Web siteniz başarıyla oluşturuldu!', false);
+                    
+                    // Hak sayısını güncelle
+                    checkAuthAndUpdateUI();
+                    
+                    // Kod editörü butonunu göster
+                    const codeEditorBtn = document.getElementById('codeEditorButton');
+                    const codeEditorLink = document.getElementById('codeEditorLink');
+                    if (codeEditorBtn && codeEditorLink) {
+                        codeEditorLink.href = `/kod-editoru?sessionId=${sessionId}`;
+                        codeEditorBtn.classList.remove('hidden');
+                    }
+                    
+                    addMessage(`👁️ <a href="${data.previewUrl}" target="_blank" class="text-blue-600 underline">Önizle</a> - Siteyi görüntüle`, false);
+                    updateStatus('Web sitesi hazır!');
+                } else {
+                    // Backend'den gelen hata mesajını göster
+                    const errorMsg = data.error || 'Üzgünüm, site oluşturulurken bir hata oluştu.';
+                    addMessage(`❌ ${errorMsg}`, false);
+                    updateStatus('Hata oluştu');
+                    
+                    // Hak yetersizse UI'ı güncelle
+                    if (response.status === 403) {
+                        checkAuthAndUpdateUI();
+                    }
+                }
+            } catch (error) {
+                addMessage('❌ Bir hata oluştu. Lütfen tekrar deneyin.', false);
+                updateStatus('Hata oluştu');
+                console.error('Error:', error);
+            }
+        }
+
+        async function suggestDomain() {
+            updateStatus('Alan adı önerileri hazırlanıyor...');
+            addMessage('Size uygun alan adı önerileri hazırlıyorum...', false);
+            
+            try {
+                const response = await fetch('/api/domains/suggest', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        businessType: siteData.businessType || 'Genel',
+                        businessName: siteData.businessName || '',
+                        keywords: siteData.keywords || ''
+                    })
+                });
+
+                const data = await response.json();
+                
+                if (data.success) {
+                    addMessage('🌐 İşte size önerdiğim alan adları:\n\n' + data.suggestions, false);
+                    updateStatus('Alan adı önerileri hazır');
+                } else {
+                    addMessage('Üzgünüm, öneri alınırken bir hata oluştu.', false);
+                }
+            } catch (error) {
+                addMessage('Bir hata oluştu. Lütfen tekrar deneyin.', false);
+                console.error('Error:', error);
+            }
+        }
+    </script>
+
+    <!-- User Info Script -->
+    <script>
+        // Sayfa yüklendiğinde kullanıcı bilgilerini kontrol et
+        document.addEventListener('DOMContentLoaded', function() {
+            checkAuthAndUpdateUI();
+        });
+
+        // Kullanıcı bilgilerini kontrol et ve UI'ı güncelle
+        async function checkAuthAndUpdateUI() {
+            try {
+                const response = await fetch('/api/auth/check', {
+                    credentials: 'include'
+                });
+                const data = await response.json();
+                
+                if (data.authenticated && data.user) {
+                    updateUserUI(data.user);
+                } else {
+                    // Giriş yapılmamışsa ana sayfaya yönlendir
+                    window.location.href = '/';
+                }
+            } catch (error) {
+                console.error('Auth check error:', error);
+                window.location.href = '/';
+            }
+        }
+
+        // Kullanıcı UI'ını güncelle
+        function updateUserUI(user) {
+            const userInfo = document.getElementById('userInfo');
+            const userName = document.getElementById('userName');
+            const userPlan = document.getElementById('userPlan');
+            const userCredits = document.getElementById('userCredits');
+            const generateSiteButton = document.getElementById('generateSiteButton');
+
+            if (userInfo && userName && userPlan) {
+                userName.textContent = user.name || user.email.split('@')[0];
+                
+                // Hak sayısını göster (admin için sınırsız)
+                if (userCredits) {
+                    if (user.role === 'admin') {
+                        userCredits.textContent = '∞ Hak';
+                        userCredits.className = 'text-green-600 font-bold mr-2';
+                    } else {
+                        userCredits.textContent = `${user.credits || 0} Hak`;
+                        userCredits.className = 'text-purple-600 font-bold mr-2';
+                    }
+                }
+                
+                // Plan bilgisini göster
+                const planText = getPlanText(user.plan);
+                const planColor = getPlanColor(user.plan);
+                userPlan.textContent = planText;
+                userPlan.className = `inline-flex items-center px-2 py-1 rounded-full text-xs font-medium ${planColor}`;
+                
+                userInfo.classList.remove('hidden');
+                
+                // Buton durumunu güncelle (hak kontrolü)
+                if (generateSiteButton) {
+                    if (user.role === 'admin') {
+                        generateSiteButton.disabled = false;
+                        generateSiteButton.title = '';
+                    } else if (!user.credits || user.credits <= 0) {
+                        generateSiteButton.disabled = true;
+                        generateSiteButton.title = 'Hak sayınız yetersiz. Lütfen hak satın alın.';
+                    } else {
+                        generateSiteButton.disabled = false;
+                        generateSiteButton.title = '';
+                    }
+                }
+            }
+        }
+
+        // Plan metnini döndür
+        function getPlanText(plan) {
+            const plans = {
+                'free': 'Ücretsiz Plan',
+                'premium': 'Premium Plan',
+                'pro': 'Pro Plan'
+            };
+            return plans[plan] || 'Ücretsiz Plan';
+        }
+
+        // Plan rengini döndür
+        function getPlanColor(plan) {
+            const colors = {
+                'free': 'bg-gray-100 text-gray-800',
+                'premium': 'bg-purple-100 text-purple-800',
+                'pro': 'bg-yellow-100 text-yellow-800'
+            };
+            return colors[plan] || 'bg-gray-100 text-gray-800';
+        }
+
+        // Çıkış yap
+        async function handleLogout() {
+            try {
+                const response = await fetch('/api/auth/logout', {
+                    method: 'POST',
+                    credentials: 'include'
+                });
+                
+                if (response.ok) {
+                    window.location.href = '/';
+                }
+            } catch (error) {
+                console.error('Logout error:', error);
+            }
+        }
+    </script>
+</body>
+</html>
+

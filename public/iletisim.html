@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Sitezeka iletişim. Sorularınız, önerileriniz ve destek talepleriniz için bize ulaşın.">
+    <meta name="keywords" content="sitezeka iletişim, destek, yardım, soru">
+    <title>İletişim - Sitezeka</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <a href="/" class="flex items-center">
+                    <i class="fas fa-robot text-2xl text-purple-600 mr-2"></i>
+                    <span class="text-xl font-bold text-gray-900">Sitezeka</span>
+                </a>
+                <div class="hidden md:flex space-x-8">
+                    <a href="/" class="text-gray-700 hover:text-purple-600 transition">Ana Sayfa</a>
+                    <a href="/nasil-calisir" class="text-gray-700 hover:text-purple-600 transition">Nasıl Çalışır?</a>
+                    <a href="/fiyatlandirma" class="text-gray-700 hover:text-purple-600 transition">Fiyatlandırma</a>
+                    <a href="/iletisim" class="text-purple-600 font-semibold">İletişim</a>
+                </div>
+                <a href="/sohbet" class="bg-purple-600 text-white px-6 py-2 rounded-lg hover:bg-purple-700 transition font-medium">
+                    Başla
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="bg-gradient-to-r from-purple-600 to-blue-600 text-white py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h1 class="text-4xl md:text-5xl font-bold mb-4">
+                İletişime Geçin
+            </h1>
+            <p class="text-xl text-gray-100 max-w-3xl mx-auto">
+                Sorularınız, önerileriniz veya destek talepleriniz için bize ulaşın. Size yardımcı olmaktan mutluluk duyarız.
+            </p>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-2 gap-12">
+                <!-- Contact Form -->
+                <div class="bg-white rounded-lg shadow-lg p-8">
+                    <h2 class="text-3xl font-bold mb-6 text-gray-900">Mesaj Gönderin</h2>
+                    <form id="contactForm" class="space-y-6">
+                        <div>
+                            <label for="name" class="block text-sm font-medium text-gray-700 mb-2">Adınız Soyadınız</label>
+                            <input 
+                                type="text" 
+                                id="name" 
+                                name="name" 
+                                required
+                                class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500"
+                            >
+                        </div>
+                        <div>
+                            <label for="email" class="block text-sm font-medium text-gray-700 mb-2">E-posta Adresiniz</label>
+                            <input 
+                                type="email" 
+                                id="email" 
+                                name="email" 
+                                required
+                                class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500"
+                            >
+                        </div>
+                        <div>
+                            <label for="subject" class="block text-sm font-medium text-gray-700 mb-2">Konu</label>
+                            <select 
+                                id="subject" 
+                                name="subject" 
+                                required
+                                class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500"
+                            >
+                                <option value="">Seçiniz...</option>
+                                <option value="support">Teknik Destek</option>
+                                <option value="sales">Satış Sorusu</option>
+                                <option value="feedback">Geri Bildirim</option>
+                                <option value="other">Diğer</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="message" class="block text-sm font-medium text-gray-700 mb-2">Mesajınız</label>
+                            <textarea 
+                                id="message" 
+                                name="message" 
+                                rows="6" 
+                                required
+                                class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500"
+                            ></textarea>
+                        </div>
+                        <button 
+                            type="submit" 
+                            class="w-full bg-purple-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-purple-700 transition"
+                        >
+                            <i class="fas fa-paper-plane mr-2"></i>Gönder
+                        </button>
+                    </form>
+                    <div id="formMessage" class="mt-4 hidden"></div>
+                </div>
+
+                <!-- Contact Info -->
+                <div class="space-y-8">
+                    <div class="bg-white rounded-lg shadow-lg p-8">
+                        <h2 class="text-3xl font-bold mb-6 text-gray-900">İletişim Bilgileri</h2>
+                        <div class="space-y-6">
+                            <div class="flex items-start">
+                                <div class="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center mr-4 flex-shrink-0">
+                                    <i class="fas fa-envelope text-purple-600 text-xl"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-semibold text-gray-900 mb-1">E-posta</h3>
+                                    <p class="text-gray-600">websitewibe@gmail.com</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mr-4 flex-shrink-0">
+                                    <i class="fas fa-phone text-blue-600 text-xl"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-semibold text-gray-900 mb-1">Telefon</h3>
+                                    <p class="text-gray-600">+90 545 209 10 44</p>
+                                    <p class="text-sm text-gray-500">Pazartesi - Cuma: 09:00 - 18:00</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center mr-4 flex-shrink-0">
+                                    <i class="fas fa-clock text-green-600 text-xl"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-semibold text-gray-900 mb-1">Yanıt Süresi</h3>
+                                    <p class="text-gray-600">E-posta: 24 saat içinde</p>
+                                    <p class="text-gray-600">Acil durumlar: 2 saat içinde</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Help Section -->
+                    <div class="bg-gradient-to-br from-purple-50 to-blue-50 rounded-lg shadow-lg p-8">
+                        <h3 class="text-xl font-bold mb-4 text-gray-900">
+                            <i class="fas fa-question-circle text-purple-600 mr-2"></i>
+                            Yardıma mı ihtiyacınız var?
+                        </h3>
+                        <p class="text-gray-700 mb-4">
+                            Sık sorulan sorularımızı inceleyebilir veya doğrudan bizimle iletişime geçebilirsiniz.
+                        </p>
+                        <a href="/nasil-calisir" class="text-purple-600 font-semibold hover:underline">
+                            Nasıl Çalışır? sayfasına git →
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-gray-300 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <p>&copy; 2024 Sitezeka. Tüm hakları saklıdır.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById('contactForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const formData = {
+                name: document.getElementById('name').value,
+                email: document.getElementById('email').value,
+                subject: document.getElementById('subject').value,
+                message: document.getElementById('message').value
+            };
+
+            const messageDiv = document.getElementById('formMessage');
+            messageDiv.classList.remove('hidden');
+            messageDiv.className = 'mt-4 p-4 bg-blue-50 border border-blue-200 rounded-lg';
+            messageDiv.innerHTML = '<p class="text-blue-800"><i class="fas fa-spinner fa-spin mr-2"></i>Gönderiliyor...</p>';
+
+            try {
+                const response = await fetch('/api/mail/contact', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(formData)
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    messageDiv.className = 'mt-4 p-4 bg-green-50 border border-green-200 rounded-lg';
+                    messageDiv.innerHTML = '<p class="text-green-800"><i class="fas fa-check-circle mr-2"></i>' + data.message + '</p>';
+                    document.getElementById('contactForm').reset();
+                } else {
+                    messageDiv.className = 'mt-4 p-4 bg-red-50 border border-red-200 rounded-lg';
+                    messageDiv.innerHTML = '<p class="text-red-800"><i class="fas fa-exclamation-circle mr-2"></i>' + (data.error || 'Bir hata oluştu. Lütfen tekrar deneyin.') + '</p>';
+                }
+            } catch (error) {
+                console.error('Form gönderim hatası:', error);
+                messageDiv.className = 'mt-4 p-4 bg-red-50 border border-red-200 rounded-lg';
+                messageDiv.innerHTML = '<p class="text-red-800"><i class="fas fa-exclamation-circle mr-2"></i>Bir hata oluştu. Lütfen tekrar deneyin.</p>';
+            }
+        });
+    </script>
+</body>
+</html>
+

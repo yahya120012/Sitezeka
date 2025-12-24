@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Yapay zekâ ile web sitenizi oluşturun. AI destekli, SEO odaklı, profesyonel web sitesi oluşturma platformu. Ücretsiz deneyin!">
+    <meta name="keywords" content="web sitesi oluştur, ai web builder, yapay zeka web sitesi, seo web sitesi, ücretsiz web sitesi">
+    <meta name="author" content="Sitezeka">
+    <meta property="og:title" content="Sitezeka - AI ile Web Sitenizi Oluşturun">
+    <meta property="og:description" content="Yapay zekâ ile sohbet ederek profesyonel web sitenizi oluşturun. SEO odaklı, modern tasarım, ücretsiz deneme.">
+    <meta property="og:type" content="website">
+    <title>Sitezeka - AI ile Web Sitenizi Oluşturun | Ücretsiz Web Sitesi Oluşturucu</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .hero-pattern {
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <i class="fas fa-robot text-2xl text-purple-600 mr-2"></i>
+                    <span class="text-xl font-bold text-gray-900">Sitezeka</span>
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="/" class="text-gray-700 hover:text-purple-600 transition">Ana Sayfa</a>
+                    <a href="/nasil-calisir" class="text-gray-700 hover:text-purple-600 transition">Nasıl Çalışır?</a>
+                    <a href="/fiyatlandirma" class="text-gray-700 hover:text-purple-600 transition">Fiyatlandırma</a>
+                    <a href="/iletisim" class="text-gray-700 hover:text-purple-600 transition">İletişim</a>
+                </div>
+                <!-- User Info (giriş yapılmışsa) -->
+                <div id="userInfo" class="hidden flex items-center space-x-4">
+                    <div class="text-right">
+                        <div class="text-sm font-semibold text-gray-900">
+                            <span id="userCredits" class="text-purple-600 font-bold mr-2"></span>
+                            Merhaba, <span id="userName">Kullanıcı</span>
+                        </div>
+                        <div class="text-xs">
+                            <span id="userPlan" class="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium"></span>
+                        </div>
+                    </div>
+                    <button onclick="handleLogout()" class="text-gray-600 hover:text-gray-900 transition">
+                        <i class="fas fa-sign-out-alt"></i>
+                    </button>
+                </div>
+                <!-- Login Button (giriş yapılmamışsa) -->
+                <button id="loginButton" onclick="openAuthModal()" class="bg-purple-600 text-white px-6 py-2 rounded-lg hover:bg-purple-700 transition font-medium">
+                    Başla
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="gradient-bg hero-pattern text-white py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-purple-600">
+            <h1 class="text-5xl md:text-6xl font-bold mb-6">
+                AI ile Web Sitenizi<br>
+                <span class="text-yellow-300">5 Dakikada</span> Oluşturun
+            </h1>
+            <p class="text-xl md:text-2xl mb-8 text-gray-300 max-w-3xl mx-auto">
+                Yapay zekâ ile sohbet ederek, SEO odaklı, profesyonel web sitenizi oluşturun. 
+                Kod bilgisi gerektirmez, ücretsiz deneyin!
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <button onclick="openAuthModal()" class="bg-white text-purple-600 px-8 py-4 rounded-lg text-lg font-semibold hover:bg-gray-100 transition shadow-lg">
+                    <i class="fas fa-comments mr-2"></i>Hemen Başla - Ücretsiz
+                </button>
+                <a href="/nasil-calisir" class="bg-transparent border-2 border-white text-gray-300 px-8 py-4 rounded-lg text-lg font-semibold hover:bg-white hover:text-purple-600 transition">
+                    <i class="fas fa-play-circle mr-2"></i>Nasıl Çalışır?
+                </a>
+            </div>
+            <p class="mt-6 text-purple-600">
+                <i class="fas fa-check-circle mr-2"></i>Kredi kartı gerektirmez
+                <span class="mx-4">•</span>
+                <i class="fas fa-check-circle mr-2"></i>5 dakikada hazır
+                <span class="mx-4">•</span>
+                <i class="fas fa-check-circle mr-2"></i>SEO optimizasyonlu
+            </p>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-4xl font-bold text-center mb-12 text-gray-900">
+                Neden Sitezeka?
+            </h2>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="text-center p-6 rounded-xl bg-gradient-to-br from-purple-50 to-blue-50">
+                    <div class="w-16 h-16 bg-purple-600 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-robot text-3xl text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-gray-900">AI Destekli</h3>
+                    <p class="text-gray-600">
+                        Yapay zekâ ile sohbet ederek ihtiyaçlarınızı anlatın. AI sizin için en uygun tasarımı ve içeriği oluşturur.
+                    </p>
+                </div>
+                <div class="text-center p-6 rounded-xl bg-gradient-to-br from-green-50 to-emerald-50">
+                    <div class="w-16 h-16 bg-green-600 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-search text-3xl text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-gray-900">SEO Odaklı</h3>
+                    <p class="text-gray-600">
+                        Oluşturulan web siteleri Google ve diğer arama motorları için optimize edilmiştir.
+                    </p>
+                </div>
+                <div class="text-center p-6 rounded-xl bg-gradient-to-br from-orange-50 to-red-50">
+                    <div class="w-16 h-16 bg-orange-600 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-bolt text-3xl text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-gray-900">Hızlı & Kolay</h3>
+                    <p class="text-gray-600">
+                        Kod bilgisi gerektirmez. Sadece birkaç soru cevaplayın, web siteniz hazır!
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Preview -->
+    <section class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-4xl font-bold text-center mb-12 text-gray-900">
+                Nasıl Çalışır?
+            </h2>
+            <div class="grid md:grid-cols-4 gap-6">
+                <div class="text-center">
+                    <div class="w-20 h-20 bg-purple-600 rounded-full flex items-center justify-center mx-auto mb-4 text-3xl text-white font-bold">
+                        1
+                    </div>
+                    <h3 class="text-lg font-semibold mb-2">Başla</h3>
+                    <p class="text-gray-600">"AI ile web siteni oluştur" butonuna tıklayın</p>
+                </div>
+                <div class="text-center">
+                    <div class="w-20 h-20 bg-purple-600 rounded-full flex items-center justify-center mx-auto mb-4 text-3xl text-white font-bold">
+                        2
+                    </div>
+                    <h3 class="text-lg font-semibold mb-2">Sohbet Et</h3>
+                    <p class="text-gray-600">AI ile ihtiyaçlarınızı konuşun</p>
+                </div>
+                <div class="text-center">
+                    <div class="w-20 h-20 bg-purple-600 rounded-full flex items-center justify-center mx-auto mb-4 text-3xl text-white font-bold">
+                        3
+                    </div>
+                    <h3 class="text-lg font-semibold mb-2">Karar Ver</h3>
+                    <p class="text-gray-600">Tasarım ve içerik tercihlerinizi belirleyin</p>
+                </div>
+                <div class="text-center">
+                    <div class="w-20 h-20 bg-purple-600 rounded-full flex items-center justify-center mx-auto mb-4 text-3xl text-white font-bold">
+                        4
+                    </div>
+                    <h3 class="text-lg font-semibold mb-2">İndir</h3>
+                    <p class="text-gray-600">Web sitenizi indirin ve yayınlayın</p>
+                </div>
+            </div>
+            <div class="text-center mt-12">
+                <button onclick="openAuthModal()" class="bg-purple-600 text-white px-8 py-3 rounded-lg font-semibold hover:bg-purple-700 transition inline-block">
+                    Hemen Deneyin
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trust Section -->
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-4xl font-bold text-center mb-12 text-gray-900">
+                Güvenilir & Profesyonel
+            </h2>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="border border-gray-200 rounded-lg p-6">
+                    <i class="fas fa-shield-alt text-4xl text-green-600 mb-4"></i>
+                    <h3 class="text-xl font-bold mb-2">Güvenli</h3>
+                    <p class="text-gray-600">Verileriniz güvende. SSL sertifikalı, güvenli altyapı.</p>
+                </div>
+                <div class="border border-gray-200 rounded-lg p-6">
+                    <i class="fas fa-mobile-alt text-4xl text-blue-600 mb-4"></i>
+                    <h3 class="text-xl font-bold mb-2">Responsive</h3>
+                    <p class="text-gray-600">Tüm cihazlarda mükemmel görünüm. Mobil uyumlu tasarım.</p>
+                </div>
+                <div class="border border-gray-200 rounded-lg p-6">
+                    <i class="fas fa-headset text-4xl text-purple-600 mb-4"></i>
+                    <h3 class="text-xl font-bold mb-2">Destek</h3>
+                    <p class="text-gray-600">7/24 destek ekibimiz yanınızda. Sorularınızı yanıtlamaya hazırız.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-20 bg-gradient-to-r from-purple-600 to-blue-600 text-white">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-4xl font-bold mb-6">
+                Web Sitenizi Hemen Oluşturun
+            </h2>
+            <p class="text-xl mb-8 text-gray-100">
+                Ücretsiz deneme ile başlayın. Kredi kartı gerektirmez.
+            </p>
+            <button onclick="openAuthModal()" class="bg-white text-purple-600 px-10 py-4 rounded-lg text-lg font-semibold hover:bg-gray-100 transition shadow-lg inline-block">
+                <i class="fas fa-rocket mr-2"></i>Hemen Başla
+            </button>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-gray-300 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center mb-4">
+                        <i class="fas fa-robot text-2xl text-purple-400 mr-2"></i>
+                        <span class="text-xl font-bold text-white">Sitezeka</span>
+                    </div>
+                    <p class="text-sm">AI destekli web sitesi oluşturma platformu. Profesyonel, hızlı, kolay.</p>
+                </div>
+                <div>
+                    <h4 class="text-white font-semibold mb-4">Hızlı Linkler</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="/" class="hover:text-white transition">Ana Sayfa</a></li>
+                        <li><a href="/nasil-calisir" class="hover:text-white transition">Nasıl Çalışır?</a></li>
+                        <li><a href="/fiyatlandirma" class="hover:text-white transition">Fiyatlandırma</a></li>
+                        <li><a href="/iletisim" class="hover:text-white transition">İletişim</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-semibold mb-4">Destek</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="/iletisim" class="hover:text-white transition">Yardım Merkezi</a></li>
+                        <li><a href="/alan-adi-rehberi" class="hover:text-white transition">Alan Adı Rehberi</a></li>
+                        <li><a href="/nasil-calisir" class="hover:text-white transition">SSS</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-semibold mb-4">İletişim</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><i class="fas fa-envelope mr-2"></i>websitewibe@gmail.com</li>
+                        <li><i class="fas fa-phone mr-2"></i>+90 545 209 10 44</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center text-sm">
+                <p>&copy; 2024 Sitezeka. Tüm hakları saklıdır.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Auth Modal -->
+    <div id="authModal" class="hidden fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-lg shadow-xl max-w-md w-full max-h-[90vh] overflow-y-auto">
+            <div class="p-6">
+                <!-- Modal Header -->
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-2xl font-bold text-gray-900" id="modalTitle">Giriş Yap</h2>
+                    <button onclick="closeAuthModal()" class="text-gray-400 hover:text-gray-600">
+                        <i class="fas fa-times text-xl"></i>
+                    </button>
+                </div>
+
+                <!-- Tabs -->
+                <div class="flex border-b mb-6">
+                    <button onclick="switchTab('login')" id="loginTab" class="flex-1 py-2 px-4 text-center font-semibold text-purple-600 border-b-2 border-purple-600">
+                        Giriş Yap
+                    </button>
+                    <button onclick="switchTab('register')" id="registerTab" class="flex-1 py-2 px-4 text-center font-semibold text-gray-500 hover:text-gray-700">
+                        Kayıt Ol
+                    </button>
+                </div>
+
+                <!-- Error/Success Messages -->
+                <div id="authMessage" class="hidden mb-4 p-3 rounded-lg"></div>
+
+                <!-- Login Form -->
+                <form id="loginForm" onsubmit="handleLogin(event)" class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">E-posta</label>
+                        <input type="email" id="loginEmail" required
+                            class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-600 focus:border-transparent">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Şifre</label>
+                        <input type="password" id="loginPassword" required
+                            class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-600 focus:border-transparent">
+                    </div>
+                    <button type="submit" class="w-full bg-purple-600 text-white py-2 rounded-lg hover:bg-purple-700 transition font-semibold">
+                        Giriş Yap
+                    </button>
+                </form>
+
+                <!-- Register Form -->
+                <form id="registerForm" onsubmit="handleRegister(event)" class="space-y-4 hidden">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Ad Soyad</label>
+                        <input type="text" id="registerName"
+                            class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-600 focus:border-transparent">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">E-posta</label>
+                        <input type="email" id="registerEmail" required
+                            class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-600 focus:border-transparent">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Şifre</label>
+                        <input type="password" id="registerPassword" required minlength="6"
+                            class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-600 focus:border-transparent">
+                        <p class="text-xs text-gray-500 mt-1">En az 6 karakter</p>
+                    </div>
+                    <button type="submit" class="w-full bg-purple-600 text-white py-2 rounded-lg hover:bg-purple-700 transition font-semibold">
+                        Kayıt Ol
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentTab = 'login';
+        let currentUser = null;
+
+        // Sayfa yüklendiğinde kullanıcı bilgilerini kontrol et
+        document.addEventListener('DOMContentLoaded', function() {
+            checkAuthAndUpdateUI();
+        });
+
+        // Kullanıcı bilgilerini kontrol et ve UI'ı güncelle
+        async function checkAuthAndUpdateUI() {
+            try {
+                const response = await fetch('/api/auth/check', {
+                    credentials: 'include'
+                });
+                const data = await response.json();
+                
+                if (data.authenticated && data.user) {
+                    currentUser = data.user;
+                    updateUserUI(data.user);
+                } else {
+                    hideUserUI();
+                }
+            } catch (error) {
+                console.error('Auth check error:', error);
+                hideUserUI();
+            }
+        }
+
+        // Kullanıcı UI'ını güncelle
+        function updateUserUI(user) {
+            const userInfo = document.getElementById('userInfo');
+            const loginButton = document.getElementById('loginButton');
+            const userName = document.getElementById('userName');
+            const userPlan = document.getElementById('userPlan');
+            const userCredits = document.getElementById('userCredits');
+
+            if (userInfo && loginButton && userName && userPlan) {
+                userName.textContent = user.name || user.email.split('@')[0];
+                
+                // Hak sayısını göster (admin için sınırsız)
+                if (userCredits) {
+                    if (user.role === 'admin') {
+                        userCredits.textContent = '∞ Hak';
+                        userCredits.className = 'text-green-600 font-bold mr-2';
+                    } else {
+                        userCredits.textContent = `${user.credits || 0} Hak`;
+                        userCredits.className = 'text-purple-600 font-bold mr-2';
+                    }
+                }
+                
+                // Plan bilgisini göster
+                const planText = getPlanText(user.plan);
+                const planColor = getPlanColor(user.plan);
+                userPlan.textContent = planText;
+                userPlan.className = `inline-flex items-center px-2 py-1 rounded-full text-xs font-medium ${planColor}`;
+                
+                userInfo.classList.remove('hidden');
+                loginButton.classList.add('hidden');
+            }
+        }
+
+        // Kullanıcı UI'ını gizle
+        function hideUserUI() {
+            const userInfo = document.getElementById('userInfo');
+            const loginButton = document.getElementById('loginButton');
+            
+            if (userInfo && loginButton) {
+                userInfo.classList.add('hidden');
+                loginButton.classList.remove('hidden');
+            }
+        }
+
+        // Plan metnini döndür
+        function getPlanText(plan) {
+            const plans = {
+                'free': 'Ücretsiz Plan',
+                'premium': 'Premium Plan',
+                'pro': 'Pro Plan'
+            };
+            return plans[plan] || 'Ücretsiz Plan';
+        }
+
+        // Plan rengini döndür
+        function getPlanColor(plan) {
+            const colors = {
+                'free': 'bg-gray-100 text-gray-800',
+                'premium': 'bg-purple-100 text-purple-800',
+                'pro': 'bg-yellow-100 text-yellow-800'
+            };
+            return colors[plan] || 'bg-gray-100 text-gray-800';
+        }
+
+        // Çıkış yap
+        async function handleLogout() {
+            try {
+                const response = await fetch('/api/auth/logout', {
+                    method: 'POST',
+                    credentials: 'include'
+                });
+                
+                if (response.ok) {
+                    currentUser = null;
+                    hideUserUI();
+                    window.location.reload();
+                }
+            } catch (error) {
+                console.error('Logout error:', error);
+            }
+        }
+
+        // Modal aç/kapa
+        function openAuthModal() {
+            // Önce oturum kontrolü yap
+            checkAuth();
+        }
+
+        function closeAuthModal() {
+            document.getElementById('authModal').classList.add('hidden');
+        }
+
+        // Tab değiştir
+        function switchTab(tab) {
+            currentTab = tab;
+            const loginForm = document.getElementById('loginForm');
+            const registerForm = document.getElementById('registerForm');
+            const loginTab = document.getElementById('loginTab');
+            const registerTab = document.getElementById('registerTab');
+            const modalTitle = document.getElementById('modalTitle');
+
+            if (tab === 'login') {
+                loginForm.classList.remove('hidden');
+                registerForm.classList.add('hidden');
+                loginTab.classList.add('text-purple-600', 'border-b-2', 'border-purple-600');
+                loginTab.classList.remove('text-gray-500');
+                registerTab.classList.remove('text-purple-600', 'border-b-2', 'border-purple-600');
+                registerTab.classList.add('text-gray-500');
+                modalTitle.textContent = 'Giriş Yap';
+            } else {
+                loginForm.classList.add('hidden');
+                registerForm.classList.remove('hidden');
+                registerTab.classList.add('text-purple-600', 'border-b-2', 'border-purple-600');
+                registerTab.classList.remove('text-gray-500');
+                loginTab.classList.remove('text-purple-600', 'border-b-2', 'border-purple-600');
+                loginTab.classList.add('text-gray-500');
+                modalTitle.textContent = 'Kayıt Ol';
+            }
+            hideMessage();
+        }
+
+        // Mesaj göster
+        function showMessage(message, type = 'error') {
+            const messageDiv = document.getElementById('authMessage');
+            messageDiv.textContent = message;
+            messageDiv.className = `mb-4 p-3 rounded-lg ${
+                type === 'error' ? 'bg-red-100 text-red-700' : 'bg-green-100 text-green-700'
+            }`;
+            messageDiv.classList.remove('hidden');
+        }
+
+        function hideMessage() {
+            document.getElementById('authMessage').classList.add('hidden');
+        }
+
+        // Oturum kontrolü (modal için)
+        async function checkAuth() {
+            try {
+                const response = await fetch('/api/auth/check', {
+                    credentials: 'include'
+                });
+                const data = await response.json();
+                
+                if (data.authenticated) {
+                    // Zaten giriş yapılmış, sohbet sayfasına yönlendir
+                    window.location.href = '/sohbet';
+                } else {
+                    // Giriş yapılmamış, modalı aç
+                    document.getElementById('authModal').classList.remove('hidden');
+                }
+            } catch (error) {
+                console.error('Auth check error:', error);
+                // Hata durumunda da modalı aç
+                document.getElementById('authModal').classList.remove('hidden');
+            }
+        }
+
+        // Giriş yap
+        async function handleLogin(event) {
+            event.preventDefault();
+            hideMessage();
+
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+
+            try {
+                const response = await fetch('/api/auth/login', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    credentials: 'include',
+                    body: JSON.stringify({ email, password })
+                });
+
+                const data = await response.json();
+
+                if (response.ok && data.success) {
+                    currentUser = data.user;
+                    updateUserUI(data.user);
+                    showMessage('Giriş başarılı! Yönlendiriliyorsunuz...', 'success');
+                    setTimeout(() => {
+                        window.location.href = '/sohbet';
+                    }, 1000);
+                } else {
+                    showMessage(data.error || 'Giriş başarısız');
+                }
+            } catch (error) {
+                console.error('Login error:', error);
+                showMessage('Bir hata oluştu. Lütfen tekrar deneyin.');
+            }
+        }
+
+        // Kayıt ol
+        async function handleRegister(event) {
+            event.preventDefault();
+            hideMessage();
+
+            const name = document.getElementById('registerName').value;
+            const email = document.getElementById('registerEmail').value;
+            const password = document.getElementById('registerPassword').value;
+
+            try {
+                const response = await fetch('/api/auth/register', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    credentials: 'include',
+                    body: JSON.stringify({ name, email, password })
+                });
+
+                const data = await response.json();
+
+                if (response.ok && data.success) {
+                    currentUser = data.user;
+                    updateUserUI(data.user);
+                    showMessage('Kayıt başarılı! Yönlendiriliyorsunuz...', 'success');
+                    setTimeout(() => {
+                        window.location.href = '/sohbet';
+                    }, 1000);
+                } else {
+                    showMessage(data.error || 'Kayıt başarısız');
+                }
+            } catch (error) {
+                console.error('Register error:', error);
+                showMessage('Bir hata oluştu. Lütfen tekrar deneyin.');
+            }
+        }
+
+        // Modal dışına tıklanınca kapat
+        document.getElementById('authModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeAuthModal();
+            }
+        });
+    </script>
+</body>
+</html>
+

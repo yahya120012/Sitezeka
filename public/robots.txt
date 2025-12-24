@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /sohbet
+Disallow: /api/
+
+Sitemap: https://sitezeka.com/sitemap.xml
+
